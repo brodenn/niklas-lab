@@ -1,0 +1,19 @@
+# Environment
+.env
+
+# Docker volumes (persisted data)
+portainer-data/
+uptime-kuma-data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude Code
+.claude/projects/

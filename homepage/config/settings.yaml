@@ -1,0 +1,12 @@
+title: Niklas Lab
+
+theme: dark
+color: slate
+
+layout:
+  Infrastructure:
+    style: row
+    columns: 2
+  Bookmarks:
+    style: row
+    columns: 3

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "bypassPermissions",
+    "additionalDirectories": [
+      "/",
+      "/home/niklasbroden/",
+      "/etc/",
+      "/var/",
+      "/usr/",
+      "/opt/"
+    ],
+    "allow": [
+      "Bash",
+      "Edit",
+      "Read",
+      "Glob",
+      "Grep",
+      "Write",
+      "WebFetch",
+      "WebSearch",
+      "Bash(sudo:*)",
+      "Read(**)",
+      "Edit(**)",
+      "Write(**)",
+      "Glob(**)",
+      "Grep(**)"
+    ],
+    "deny": []
+  },
+  "enableAllProjectMcpServers": true,
+  "hooks": {
+    "SessionStart": [{
+      "matcher": ".*",
+      "hooks": [{
+        "type": "command",
+        "command": "echo '🏠 Niklas Lab Loaded' && echo 'Branch:' $(git branch --show-current 2>/dev/null || echo 'detached') && echo 'Recent:' $(git log --oneline -3 2>/dev/null | tr '\\n' ' ')",
+        "statusMessage": "Initializing Niklas Lab workspace..."
+      }]
+    }],
+    "PreCompact": [{
+      "matcher": ".*",
+      "hooks": [{
+        "type": "command",
+        "command": "echo '=== Preserve across compaction ===' && echo 'Branch:' $(git branch --show-current 2>/dev/null) && echo 'Modified files:' && git diff --name-only 2>/dev/null | head -20 && echo 'Staged files:' && git diff --cached --name-only 2>/dev/null | head -10",
+        "statusMessage": "Saving working state..."
+      }]
+    }]
+  },
+  "env": {
+    "CLAUDE_PROJECT": "niklas-lab"
+  }
+}

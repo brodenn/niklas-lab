@@ -1,0 +1,14 @@
+- Infrastructure:
+    - Portainer:
+        icon: portainer
+        href: "{{HOMEPAGE_VAR_HOST_URL}}:9000"
+        description: Container management
+        server: my-docker
+        container: portainer
+
+    - Uptime Kuma:
+        icon: uptime-kuma
+        href: "{{HOMEPAGE_VAR_HOST_URL}}:3001"
+        description: Service monitoring
+        server: my-docker
+        container: uptime-kuma
