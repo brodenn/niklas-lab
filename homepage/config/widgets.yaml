@@ -9,3 +9,6 @@
     cpu: true
     memory: true
     disk: /
+
+- pihole:
+    url: http://pihole

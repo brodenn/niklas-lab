@@ -6,7 +6,7 @@ color: slate
 layout:
   Infrastructure:
     style: row
-    columns: 2
+    columns: 4
   Bookmarks:
     style: row
     columns: 3

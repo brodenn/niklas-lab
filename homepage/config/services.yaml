@@ -1,14 +1,28 @@
 - Infrastructure:
+    - Traefik:
+        icon: traefik
+        href: http://traefik.lab.local
+        description: Reverse proxy
+        server: my-docker
+        container: traefik
+
+    - Pi-hole:
+        icon: pi-hole
+        href: http://pihole.lab.local
+        description: DNS & ad-blocking
+        server: my-docker
+        container: pihole
+
     - Portainer:
         icon: portainer
-        href: "{{HOMEPAGE_VAR_HOST_URL}}:9000"
+        href: http://portainer.lab.local
         description: Container management
         server: my-docker
         container: portainer
 
     - Uptime Kuma:
         icon: uptime-kuma
-        href: "{{HOMEPAGE_VAR_HOST_URL}}:3001"
+        href: http://uptime.lab.local
         description: Service monitoring
         server: my-docker
         container: uptime-kuma
