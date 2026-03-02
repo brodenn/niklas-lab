@@ -11,7 +11,7 @@ services:
       - "--providers.docker.network=proxy"
       - "--entryPoints.web.address=:80"
       - "--api.dashboard=true"
-      - "--api.insecure=false"
+      - "--api.insecure=true"
       - "--log.level=INFO"
     ports:
       - "80:80"
@@ -60,7 +60,6 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
       - TZ=${TZ:-Europe/Stockholm}
-      - HOMEPAGE_VAR_HOST_URL=${HOST_URL:-http://localhost}
     restart: unless-stopped
     networks:
       - proxy

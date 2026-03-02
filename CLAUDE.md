@@ -52,13 +52,13 @@ niklas-lab/
 │   ├── etc-pihole/               # Pi-hole auto-generated config (gitignored)
 │   └── etc-dnsmasq.d/
 │       └── 02-lab-local.conf     # Wildcard *.lab.local DNS
-├── .env                          # HOST_URL, TZ, PIHOLE_PASSWORD (not committed)
+├── .env                          # TZ, PIHOLE_PASSWORD (not committed)
 └── .env.example                  # Template for .env
 ```
 
 ## Setup
 
-1. `cp .env.example .env` — set `HOST_URL` to your Pi's IP, set `PIHOLE_PASSWORD`
+1. `cp .env.example .env` — set `PIHOLE_PASSWORD`
 2. Edit `pihole/etc-dnsmasq.d/02-lab-local.conf` — replace IP with your Pi's LAN IP
 3. `docker compose up -d` — start everything
 4. Set your router's DHCP DNS to your Pi's IP for network-wide ad-blocking and `*.lab.local` resolution
