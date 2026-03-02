@@ -27,6 +27,31 @@ services:
     environment:
       - TZ=${TZ:-Europe/Stockholm}
 
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    restart: unless-stopped
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+    volumes:
+      - ./pihole/etc-pihole:/etc/pihole
+      - ./pihole/etc-dnsmasq.d:/etc/dnsmasq.d
+    environment:
+      - TZ=${TZ:-Europe/Stockholm}
+      - FTLCONF_webserver_api_password=${PIHOLE_PASSWORD:-changeme}
+      - FTLCONF_dns_upstreams=1.1.1.1;8.8.8.8
+      - FTLCONF_dns_listeningMode=all
+    cap_add:
+      - NET_ADMIN
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.pihole.rule=Host(`pihole.lab.local`)"
+      - "traefik.http.routers.pihole.entrypoints=web"
+      - "traefik.http.services.pihole.loadbalancer.server.port=80"
+
   homepage:
     image: ghcr.io/gethomepage/homepage:latest
     container_name: homepage
