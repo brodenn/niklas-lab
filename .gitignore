@@ -20,3 +20,6 @@ Thumbs.db
 
 # Pi-hole auto-generated config (not tracked)
 pihole/etc-pihole/
+
+# WireGuard keys and peer configs (contains private keys)
+wireguard/config/
