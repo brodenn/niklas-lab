@@ -102,9 +102,27 @@ services:
       - "traefik.http.routers.uptime-kuma.entrypoints=web"
       - "traefik.http.services.uptime-kuma.loadbalancer.server.port=3001"
 
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    volumes:
+      - vaultwarden-data:/data
+    environment:
+      - TZ=${TZ:-Europe/Stockholm}
+      - SIGNUPS_ALLOWED=true
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.vaultwarden.rule=Host(`vault.lab.local`)"
+      - "traefik.http.routers.vaultwarden.entrypoints=web"
+      - "traefik.http.services.vaultwarden.loadbalancer.server.port=80"
+
 volumes:
   portainer-data:
   uptime-kuma-data:
+  vaultwarden-data:
 
 networks:
   proxy:
