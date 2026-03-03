@@ -26,3 +26,11 @@
         description: Service monitoring
         server: my-docker
         container: uptime-kuma
+
+- Applications:
+    - Vaultwarden:
+        icon: vaultwarden
+        href: http://vault.lab.local
+        description: Password manager
+        server: my-docker
+        container: vaultwarden

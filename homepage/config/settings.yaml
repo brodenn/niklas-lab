@@ -7,6 +7,9 @@ layout:
   Infrastructure:
     style: row
     columns: 4
+  Applications:
+    style: row
+    columns: 2
   Bookmarks:
     style: row
     columns: 3
