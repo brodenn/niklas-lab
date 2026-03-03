@@ -34,6 +34,8 @@ docker compose config --quiet
 | Pi-hole | `http://pihole.lab.local` | DNS & ad-blocking |
 | Portainer | `http://portainer.lab.local` | Container management |
 | Uptime Kuma | `http://uptime.lab.local` | Service monitoring |
+| Vaultwarden | `http://vault.lab.local` | Password manager |
+| WireGuard | UDP `:51820` (no web UI) | VPN remote access |
 
 All services are accessed via `*.lab.local` hostnames resolved by Pi-hole DNS (port 53).
 
@@ -52,6 +54,8 @@ niklas-lab/
 │   ├── etc-pihole/               # Pi-hole auto-generated config (gitignored)
 │   └── etc-dnsmasq.d/
 │       └── 02-lab-local.conf     # Wildcard *.lab.local DNS
+├── wireguard/
+│   └── config/                   # WireGuard keys + peer configs (gitignored)
 ├── .env                          # TZ, PIHOLE_PASSWORD (not committed)
 └── .env.example                  # Template for .env
 ```
@@ -68,6 +72,7 @@ niklas-lab/
 
 - **Traefik** listens on port 80 and routes by `Host` header to services
 - **Pi-hole** listens on port 53 (DNS) — web UI routed through Traefik
+- **WireGuard** listens on UDP port 51820 (bypasses Traefik — not HTTP)
 - All services share the `proxy` Docker network
 - No direct port exposure for application services (all traffic via Traefik)
 
@@ -76,6 +81,8 @@ niklas-lab/
 - **Portainer**: Docker named volume `portainer-data`
 - **Uptime Kuma**: Docker named volume `uptime-kuma-data`
 - **Pi-hole**: Bind mount `pihole/etc-pihole/` (gitignored) + `pihole/etc-dnsmasq.d/` (tracked)
+- **Vaultwarden**: Docker named volume `vaultwarden-data`
+- **WireGuard**: Bind mount `wireguard/config/` (gitignored — contains private keys)
 - **Homepage**: Config files in `homepage/config/` (git-tracked)
 
 `docker compose down` preserves volumes. Only `docker compose down -v` destroys data.
